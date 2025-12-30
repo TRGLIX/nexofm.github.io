@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXOFM Ultra Interactive</title>
+
+<style>
+:root{
+  --blue:#3b82f6;
+  --cyan:#22d3ee;
+  --bg:#02040a;
+  --glass:rgba(255,255,255,.08);
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Inter,system-ui,Segoe UI,Arial;
+  background:var(--bg);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--text);
+  overflow:hidden;
+}
+
+/* APP */
+.app{
+  width:1300px;
+  max-width:96%;
+  height:760px;
+  display:grid;
+  grid-template-columns:260px 1fr 340px;
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(20px);
+  border-radius:26px;
+  border:1px solid rgba(255,255,255,.15);
+  overflow:hidden;
+  animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.95)}
+  to{opacity:1}
+}
+
+/* SIDEBAR */
+.sidebar{
+  background:rgba(0,0,0,.5);
+  padding:30px 22px;
+}
+
+.brand{
+  font-size:32px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:35px;
+}
+
+.brand span{color:var(--blue)}
+
+.menu a{
+  display:block;
+  padding:14px 16px;
+  border-radius:14px;
+  color:var(--muted);
+  text-decoration:none;
+  margin-bottom:10px;
+  transition:.3s;
+}
+
+.menu a:hover{
+  background:var(--glass);
+  color:white;
+  transform:translateX(6px);
+}
+
+/* CENTER LIVE */
+.center{
+  position:relative;
+  overflow:hidden;
+}
+
+/* LIVE BACKGROUND IMAGE */
+.live-bg{
+  position:absolute;
+  inset:0;
+  background-image:url("https://images.unsplash.com/photo-1506157786151-b8491531f063");
+  background-size:cover;
+  background-position:center;
+  transform:scale(1.2);
+  transition:transform .6s ease, filter .6s ease;
+}
+
+.live-bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.9)),
+    radial-gradient(circle at top, rgba(59,130,246,.4), transparent 60%);
+}
+
+/* LIVE CONTENT */
+.live-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  padding:50px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+/* LIVE TEXT */
+.live{
+  font-size:13px;
+  letter-spacing:4px;
+  color:var(--cyan);
+  margin-bottom:12px;
+  animation:blink 1.2s infinite;
+}
+
+@keyframes blink{50%{opacity:.4}}
+
+.track{
+  font-size:46px;
+  font-weight:900;
+}
+
+.subtitle{
+  color:var(--muted);
+  margin-bottom:30px;
+}
+
+/* VISUALIZER */
+.visualizer{
+  display:flex;
+  gap:6px;
+  margin-bottom:35px;
+}
+
+.bar{
+  width:6px;
+  height:24px;
+  background:linear-gradient(180deg,var(--cyan),var(--blue));
+  border-radius:4px;
+  animation:wave 1.2s infinite ease-in-out;
+}
+
+.bar:nth-child(2){animation-delay:.1s}
+.bar:nth-child(3){animation-delay:.2s}
+.bar:nth-child(4){animation-delay:.3s}
+.bar:nth-child(5){animation-delay:.4s}
+
+@keyframes wave{
+  0%,100%{height:10px}
+  50%{height:36px}
+}
+
+/* PLAYER */
+.player{
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+/* PLAY BUTTON */
+.btn-play{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  border:none;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 30% 30%, #67e8f9, #3b82f6 60%, #1e3a8a);
+  box-shadow:
+    0 20px 45px rgba(59,130,246,.7),
+    inset 0 4px 8px rgba(255,255,255,.4),
+    inset 0 -10px 18px rgba(0,0,0,.5);
+  transition:.2s;
+}
+
+.btn-play:hover{transform:scale(1.12)}
+.btn-play:active{transform:scale(.95)}
+
+.btn-play span{
+  font-size:44px;
+  color:#020617;
+  margin-left:4px;
+}
+
+.btn-play.playing{
+  animation:pulse 1.4s infinite;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 rgba(59,130,246,.8)}
+  70%{box-shadow:0 0 80px rgba(59,130,246,0)}
+}
+
+/* VOLUME */
+.volume{
+  width:200px;
+}
+
+.volume input{
+  width:100%;
+  accent-color:var(--cyan);
+}
+
+/* RIGHT PANEL */
+.right{
+  background:rgba(0,0,0,.45);
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+
+.panel{
+  background:var(--glass);
+  border-radius:20px;
+  padding:18px;
+  animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+.panel h3{
+  font-size:13px;
+  letter-spacing:2px;
+  color:var(--cyan);
+  margin-bottom:12px;
+}
+
+/* PLAY STATE EFFECT */
+.playing-bg .live-bg{
+  filter:brightness(1.25) saturate(1.25);
+  transform:scale(1.28);
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="brand">NEXO<span>FM</span></div>
+  <nav class="menu">
+    <a href="#">Inicio</a>
+    <a href="#">Directo</a>
+    <a href="#">Programas</a>
+    <a href="#">Podcasts</a>
+    <a href="#">Ajustes</a>
+  </nav>
+</aside>
+
+<!-- CENTER -->
+<main class="center" id="center">
+  <div class="live-bg"></div>
+
+  <div class="live-content">
+    <div class="live">● LIVE STREAM</div>
+    <div class="track">NEXOFM RADIO</div>
+    <div class="subtitle">Sonido digital · 98.8 FM</div>
+
+    <div class="visualizer" id="viz">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+
+    <div class="player">
+      <button id="play" class="btn-play">
+        <span id="icon">▶</span>
+      </button>
+
+      <div class="volume">
+        <input type="range" id="vol" min="0" max="100" value="70">
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- RIGHT -->
+<aside class="right">
+  <div class="panel">
+    <h3>AHORA</h3>
+    <div>Emisión en directo</div>
+  </div>
+
+  <div class="panel">
+    <h3>PRÓXIMO</h3>
+    <div>18:00 · Noches NEXO</div>
+  </div>
+
+  <div class="panel">
+    <h3>OPCIONES</h3>
+    <div>🔊 Calidad alta</div>
+    <div>🌙 Modo nocturno</div>
+    <div>🎧 Audio HQ</div>
+  </div>
+</aside>
+
+</div>
+
+<audio id="radio"></audio>
+
+<script>
+const audio=document.getElementById("radio");
+const play=document.getElementById("play");
+const vol=document.getElementById("vol");
+let playing=false;
+
+async function loadM3U(url){
+  const res=await fetch(url);
+  const text=await res.text();
+  const lines=text.split("\n").filter(l=>l&&!l.startsWith("#"));
+  if(lines.length>0){
+    audio.src=lines[0];
+  }
+}
+
+// Cambia esto por tu M3U
+loadM3U("https://stream.zeno.fm/koskyrpsbpsuv.m3u");
+
+play.onclick=()=>{
+  if(!playing){
+    audio.play();
+    play.textContent="⏸";
+    play.classList.add("playing");
+  }else{
+    audio.pause();
+    play.textContent="▶";
+    play.classList.remove("playing");
+  }
+  playing=!playing;
+};
+
+vol.oninput=()=>audio.volume=vol.value/100;
+</script>
+
+
+<script>
+const audio=document.getElementById("radio");
+const play=document.getElementById("play");
+const icon=document.getElementById("icon");
+const vol=document.getElementById("vol");
+const center=document.getElementById("center");
+const bars=document.querySelectorAll(".bar");
+
+let on=false;
+
+play.onclick=()=>{
+  if(!on){
+    audio.play();
+    icon.textContent="⏸";
+    play.classList.add("playing");
+    center.classList.add("playing-bg");
+    bars.forEach(b=>b.style.animationPlayState="running");
+  }else{
+    audio.pause();
+    icon.textContent="▶";
+    play.classList.remove("playing");
+    center.classList.remove("playing-bg");
+    bars.forEach(b=>b.style.animationPlayState="paused");
+  }
+  on=!on;
+};
+
+vol.oninput=()=>audio.volume=vol.value/100;
+
+/* PARALLAX */
+center.addEventListener("mousemove",e=>{
+  const x=(e.clientX/window.innerWidth-0.5)*14;
+  const y=(e.clientY/window.innerHeight-0.5)*14;
+  document.querySelector(".live-bg").style.transform=
+    `scale(1.28) translate(${x}px,${y}px)`;
+});
+</script>
+
+</body>
+</html>
